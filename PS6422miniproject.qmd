@@ -1,0 +1,69 @@
+---
+title: "PSY6422 Mini Project Global Warming"
+author: "Nicola Luxford"
+format: html
+editor: visual
+---
+
+## PSY6422 Project
+
+## Exploring Global Temperature Increases From 1850 to 2026
+
+### Data Origin 
+
+The data used in this project...
+
+```{r}
+#load in the data 
+library(readxl)
+GlobalWarming_Data <- read.csv("/Users/nicol/OneDrive/Desktop/PSY6422_files/PSY6422-project/global-warming-annual-temperature-anomaly.csv")
+
+```
+
+You can add options to executable code like this
+
+```{r}
+#install necessary packages 
+library(tidyverse)
+library(ggalluvial)
+library(ggridges)
+library(AER)
+library(plotly)
+library(naniar)
+```
+
+```{r}
+#view data to see headings 
+summary(GlobalWarming_Data)
+head(GlobalWarming_Data)
+```
+
+```{r}
+#check for missing data 
+vis_miss(GlobalWarming_Data)
+```
+
+```{r}
+#insepct dataset 
+names(GlobalWarming_Data)
+dim(GlobalWarming_Data)
+table(GlobalWarming_Data$code)
+View(GlobalWarming_Data)
+glimpse(GlobalWarming_Data)
+```
+
+```{r}
+#Scatterplot to see general trends in data
+ggplot(data = GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE, color = "red", linetype = "dashed") +
+  labs(title = "Year vs. Global Temperature Anomaly", x = "Year", y = "Difference in Mean Temperature")
+```
+
+```{r}
+#Scatterplot showing differences for differences in regions 
+ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = as.factor(Entity))) +
+  geom_point(size = 2) +
+  labs(title = "Year vs. Global Temperature Anomaly by Region",
+       color = "Entity")
+```
