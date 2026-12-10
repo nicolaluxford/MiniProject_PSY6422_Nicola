@@ -50,7 +50,7 @@ ggplot(data = GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly))
 
 #Scatterplot showing differences for differences in regions 
   ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = as.factor(Entity))) +
-  geom_point(size = 2) +
+  geom_point(size = 2) + geom_smooth(method = "lm", se = FALSE, color = "black", linetype = "dashed") +
   labs(title = "Year vs. Global Temperature Anomaly by Region",
        color = "Entity")
 
@@ -61,4 +61,35 @@ ggplot(data = GlobalWarming_Data, mapping = aes(x = Year, y = Global.temperature
   
   #Final visualisation - a heatmap showing trends in Global warming since 1850
   
+  
+  Temperature_heatmap <- GlobalWarming_Data %>%
+  ggplot(mapping = aes(x = Year, y = Entity, fill = Global.temperature.anomaly)) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "rocket") +
+  labs(title = "Heatmap of Global Temperature Increase ",
+       subtitle = "Global Warming from 1850 to 2026",
+       x = "Year", y = "Mean Temperature difference", fill = "Mean Temperature Difference") +
+  theme(axis.text.y = element_text(size = 6))
+
+Temperature_heatmap
+
+head(GlobalWarming_Data$Year)
+
+ggplot(GlobalWarming_Data,
+aes(x = Global.temperature.anomaly,
+y = Year)) + ggridges::geom_density_ridges()
+
+
+ggplot(GlobalWarming_Data, aes(x = Global.temperature.anomaly, y = Year, fill = after_stat(x))) +
+  geom_density_ridges_gradient(scale = 3, rel_min_height = 0.01) +
+  scale_fill_viridis_c(option = "C") +
+  labs(title = "Mean Temperature Differences by Year",
+       x = "Mean Temperature Difference (°C)", y = "Year")
+       
+       
+       
+
+       
+       
+       names(GlobalWarming_Data)
   

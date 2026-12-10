@@ -2,6 +2,10 @@
 title: "PSY6422 Mini Project Global Warming"
 author: "Nicola Luxford"
 format: html
+execute:
+  echo: true 
+  message: false
+  warning: false 
 editor: visual
 ---
 
@@ -9,21 +13,25 @@ editor: visual
 
 ## Exploring Global Temperature Increases From 1850 to 2026
 
-### Data Origin 
+### Data Origin
 
 The data used in this project...
 
+### Research Question 
+
+### Data Preparation
+
 ```{r}
 #load in the data 
+
 library(readxl)
 GlobalWarming_Data <- read.csv("/Users/nicol/OneDrive/Desktop/PSY6422_files/PSY6422-project/global-warming-annual-temperature-anomaly.csv")
 
 ```
 
-You can add options to executable code like this
-
 ```{r}
 #install necessary packages 
+
 library(tidyverse)
 library(ggalluvial)
 library(ggridges)
@@ -34,6 +42,7 @@ library(naniar)
 
 ```{r}
 #view data to see headings 
+
 summary(GlobalWarming_Data)
 head(GlobalWarming_Data)
 ```
@@ -47,23 +56,47 @@ vis_miss(GlobalWarming_Data)
 #insepct dataset 
 names(GlobalWarming_Data)
 dim(GlobalWarming_Data)
-table(GlobalWarming_Data$code)
 View(GlobalWarming_Data)
 glimpse(GlobalWarming_Data)
 ```
 
-```{r}
-#Scatterplot to see general trends in data
-ggplot(data = GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly)) +
-  geom_point() +
-  geom_smooth(method = "lm", se = FALSE, color = "red", linetype = "dashed") +
-  labs(title = "Year vs. Global Temperature Anomaly", x = "Year", y = "Difference in Mean Temperature")
-```
+### Visualisation 1
+
+I then decided to show the different regions as different colours, to make the variables in the data set more clear
 
 ```{r}
 #Scatterplot showing differences for differences in regions 
+
 ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = as.factor(Entity))) +
-  geom_point(size = 2) +
+  geom_point(size = 2) + geom_smooth(method = "lm", se = FALSE, color = "black", linetype = "dashed") +
   labs(title = "Year vs. Global Temperature Anomaly by Region",
        color = "Entity")
+
 ```
+
+### 
+
+```{r}
+Temperature_heatmap <- GlobalWarming_Data %>%
+  ggplot(mapping = aes(x = Year, y = Entity, fill = Global.temperature.anomaly)) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "rocket") +
+  labs(title = "Heatmap of Global Temperature Increase ",
+       subtitle = "Global Warming from 1850 to 2026",
+       x = "Year", y = "Mean Temperature difference", fill = "Mean Temperature Difference") +
+  theme(axis.text.y = element_text(size = 6))
+
+Temperature_heatmap
+```
+
+### Final Visualisation
+
+```{r}
+
+```
+
+### Summary 
+
+### Future Directions 
+
+### Conclusions
