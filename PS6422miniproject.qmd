@@ -2,6 +2,8 @@
 title: "PSY6422 Mini Project Global Warming"
 author: "Nicola Luxford"
 format: html
+toc: true
+number-sections: true
 execute:
   echo: true 
   message: false
@@ -17,7 +19,7 @@ editor: visual
 
 The data used in this project...
 
-### Research Question 
+### Research Question
 
 ### Data Preparation
 
@@ -48,12 +50,14 @@ head(GlobalWarming_Data)
 ```
 
 ```{r}
-#check for missing data 
+#Check for missing data 
+
 vis_miss(GlobalWarming_Data)
 ```
 
 ```{r}
-#insepct dataset 
+#Insepct dataset 
+
 names(GlobalWarming_Data)
 dim(GlobalWarming_Data)
 View(GlobalWarming_Data)
@@ -72,31 +76,47 @@ ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color =
   labs(title = "Year vs. Global Temperature Anomaly by Region",
        color = "Entity")
 
+
 ```
 
-### 
-
 ```{r}
-Temperature_heatmap <- GlobalWarming_Data %>%
-  ggplot(mapping = aes(x = Year, y = Entity, fill = Global.temperature.anomaly)) +
-  geom_tile() +
-  scale_fill_viridis_c(option = "rocket") +
-  labs(title = "Heatmap of Global Temperature Increase ",
-       subtitle = "Global Warming from 1850 to 2026",
-       x = "Year", y = "Mean Temperature difference", fill = "Mean Temperature Difference") +
-  theme(axis.text.y = element_text(size = 6))
+#Interactive scatter plot
 
-Temperature_heatmap
+p_scatter <- ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = Entity)) +
+  geom_point(size = 2) + geom_smooth(method = "lm", se = FALSE, color = "black", linetype = "dashed") +
+  labs(title = "Year vs. Global Temperature Anomaly by Region",
+       color = "Entity")
+  labs(title = "Mean Temperature Differences by Year")
+
+p_scatter
+
+
+ggplotly(p_scatter)
 ```
 
 ### Final Visualisation
 
 ```{r}
+#Heatmap of Global Temperature Increase by year
 
+Temperature_heatmap <- GlobalWarming_Data %>%
+  ggplot(mapping = aes(x = Year, y = Entity, fill = Global.temperature.anomaly)) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "rocket") +
+  labs(title = "Heatmap of Global Temperature Increase by year",
+       subtitle = "Global Warming from 1850 to 2026",
+       x = "Year", y = "Mean Temperature difference", fill = "Mean Temperature Difference") +
+  theme(axis.text.y = element_text(size = 6))
+
+Temperature_heatmap
+
+#Make the heatmap interactive 
+
+ggplotly(Temperature_heatmap)
 ```
 
-### Summary 
+### Summary
 
-### Future Directions 
+### Future Directions
 
 ### Conclusions

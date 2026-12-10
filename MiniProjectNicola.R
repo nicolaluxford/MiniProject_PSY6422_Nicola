@@ -7,7 +7,7 @@ GlobalWarming_Data <- read.csv("/Users/nicol/OneDrive/Desktop/PSY6422_files/PSY6
 GlobalWarming_Data <- read_excel("/Users/nicol/Downloads/global-warming-annual-temperature-anomaly.z
 
 
-#install necessary packages 
+#load necessary packages 
 library(tidyverse)
 library(ggalluvial)
 library(ggridges)
@@ -53,6 +53,7 @@ ggplot(data = GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly))
   geom_point(size = 2) + geom_smooth(method = "lm", se = FALSE, color = "black", linetype = "dashed") +
   labs(title = "Year vs. Global Temperature Anomaly by Region",
        color = "Entity")
+       
 
 #initial visualisation for longitudinal data - create a spaghetti plot to see overall trends
 ggplot(data = GlobalWarming_Data, mapping = aes(x = Year, y = Global.temperature.anomaly, group = Entity )) +
@@ -73,6 +74,9 @@ ggplot(data = GlobalWarming_Data, mapping = aes(x = Year, y = Global.temperature
 
 Temperature_heatmap
 
+#Make the heatmap interactive 
+ggplotly(Temperature_heatmap)
+
 head(GlobalWarming_Data$Year)
 
 ggplot(GlobalWarming_Data,
@@ -80,16 +84,19 @@ aes(x = Global.temperature.anomaly,
 y = Year)) + ggridges::geom_density_ridges()
 
 
-ggplot(GlobalWarming_Data, aes(x = Global.temperature.anomaly, y = Year, fill = after_stat(x))) +
+ggplot(GlobalWarming_Data, aes(x = Year, y = as.factor(Global.temperature.anomaly), fill = after_stat(x))) +
   geom_density_ridges_gradient(scale = 3, rel_min_height = 0.01) +
   scale_fill_viridis_c(option = "C") +
   labs(title = "Mean Temperature Differences by Year",
-       x = "Mean Temperature Difference (°C)", y = "Year")
+       x = "Year", y = "Mean Temperature Difference (°C)")
        
        
        
+p_scatter <- ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = Entity)) +
+  geom_point() +
+  labs(title = "Mean Temperature Differences by Year")
 
-       
-       
-       names(GlobalWarming_Data)
+p_scatter
+
+ggplotly(p_scatter)
   
