@@ -17,11 +17,27 @@ editor: visual
 
 ### Data Origin
 
-The data used in this project...
+The data used in this project was downloaded from [Our World in Data](https://ourworldindata.org/), and the raw data is collected from [The Met Office](#0){style="font-size: 11pt;"} , which provides long term climate data. The data set examines global warming by comapring mean temperature difference to the 1861-1890 mean.
 
-### Research Question
+The data includes the following variables
+
+- Entity - this is the region of the data, including the northern hemisphere, southern hemisphere and world (bot hemispheres combined).
+
+- Code - a shortened code for these regions
+
+- Year - every year the data was collected, ranging from 1850 to 2026
+
+- Global.temperature.anomaly - the mean difference in weather each year, measured in degrees celcius
+
+### Research Questions
+
+The aim of this project is to analyse the difference in mean temperature difference (°C) by year, using longitudinal data to identify a trend of temperature increase or decrease. The mean temperature difference is compared to the mean temperature from 1861 and 1890, examining the difference compared pre-industrial years.
 
 ### Data Preparation
+
+The data set did not require data wrangling as no missing values or duplicates were present.
+
+Load in the data set from excel, ensure all necessary packages are installed and load these in.
 
 ```{r}
 #load in the data 
@@ -32,14 +48,13 @@ GlobalWarming_Data <- read.csv("/Users/nicol/OneDrive/Desktop/PSY6422_files/PSY6
 ```
 
 ```{r}
-#install necessary packages 
+#load necessary packages 
 
 library(tidyverse)
-library(ggalluvial)
-library(ggridges)
 library(AER)
 library(plotly)
 library(naniar)
+library(ggplot2)
 ```
 
 ```{r}
@@ -64,20 +79,32 @@ View(GlobalWarming_Data)
 glimpse(GlobalWarming_Data)
 ```
 
-### Visualisation 1
+## Initial Visualisations  
 
-I then decided to show the different regions as different colours, to make the variables in the data set more clear
+### Spaghetti plot
+
+I created a spaghetti plot to view trends in the longitudinal data.
+
+```{r}
+#Visualisation for longitudinal data - create a spaghetti plot to see overall trends
+ggplot(data = GlobalWarming_Data, mapping = aes(x = Year, y = Global.temperature.anomaly, group = Entity )) + geom_line() + labs(title = "Difference in Mean Temperature by Year")
+```
+
+## Scatter Plot
+
+I decided to create a scatterplot to view overarching trends in the data, showing individual data points as well. I separated the entities into different colours to also compare the trends in different regions. This make the variables in the data set more clear and demonstrates the relationship between the year and temperature difference. Overall, it is evident that this is increasing.
 
 ```{r}
 #Scatterplot showing differences for differences in regions 
-
-ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = as.factor(Entity))) +
+ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = Entity)) +
   geom_point(size = 2) + geom_smooth(method = "lm", se = FALSE, color = "black", linetype = "dashed") +
   labs(title = "Year vs. Global Temperature Anomaly by Region",
-       color = "Entity")
+       x = "Year", y = "Mean Temperature difference (°C)", color = "Region")
 
 
 ```
+
+I then decided to make the scatterplot interactive, allowing each year to show exact statistics when the mouse hovers over this.
 
 ```{r}
 #Interactive scatter plot
@@ -85,16 +112,17 @@ ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color =
 p_scatter <- ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = Entity)) +
   geom_point(size = 2) + geom_smooth(method = "lm", se = FALSE, color = "black", linetype = "dashed") +
   labs(title = "Year vs. Global Temperature Anomaly by Region",
-       color = "Entity")
-  labs(title = "Mean Temperature Differences by Year")
-
-p_scatter
+       color = "Region",
+       x = "Year", y = "Mean Temperature difference (°C)"
+  )
 
 
 ggplotly(p_scatter)
 ```
 
 ### Final Visualisation
+
+For my final visualisation, I created a heatmap to show the trend of an increase in mean temperature difference in the world, southern hemisphere and northern hemisphere. I also decided to make this interactive, allowing parts of the data to be viewed more in detail. This answers the research question, demonstrating an increase in global warming overall.
 
 ```{r}
 #Heatmap of Global Temperature Increase by year
@@ -105,7 +133,7 @@ Temperature_heatmap <- GlobalWarming_Data %>%
   scale_fill_viridis_c(option = "rocket") +
   labs(title = "Heatmap of Global Temperature Increase by year",
        subtitle = "Global Warming from 1850 to 2026",
-       x = "Year", y = "Mean Temperature difference", fill = "Mean Temperature Difference") +
+       x = "Year", y = "Mean Temperature difference (°C)", fill = "Mean Temperature Difference") +
   theme(axis.text.y = element_text(size = 6))
 
 Temperature_heatmap
@@ -115,8 +143,18 @@ Temperature_heatmap
 ggplotly(Temperature_heatmap)
 ```
 
-### Summary
+## Summary
 
-### Future Directions
+### Limitations and Future Directions
 
-### Conclusions
+- The data set was very large, meaning a ridge plot I had planned to make did looked too crowded and difficult to read, due to the large number of years included in this data set.
+
+- I also attempted an animated scatterplot using the gganimate package, however, had difficulty saving this to my laptop. This would have been a nice visualisation, though I believe the heatmap also shows this data well.
+
+  This dataset is useful for analysing trends of temperature increase across the world, however a future project could analyse other contributers to global warming, such as CO2 emissions, contributing to a wider understanding of the relationship between different factors leading to temperature increase and global warming.
+
+### Citations
+
+“Data Page: Global average temperature anomaly relative to 1861-1890”, part of the following publication: Hannah Ritchie, Pablo Rosado, and Veronika Samborska (2024) - “Climate Change”. Data adapted from Met Office Hadley Centre. Retrieved from <https://archive.ourworldindata.org/20261207-101146/grapher/climate-change.html> \[online resource\] (archived on December 7, 2026).
+
+Morice, C. P., Kennedy, J. J., Rayner, N. A., Winn, J. P., Hogan, E., Killick, R. E., et al. (2021). An updated assessment of near-surface temperature change from 1850: the HadCRUT5 data set. Journal of Geophysical Research: Atmospheres, 126, e2019JD032361. https://doi.org/10.1029/2019JD032361

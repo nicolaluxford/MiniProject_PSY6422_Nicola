@@ -7,13 +7,17 @@ GlobalWarming_Data <- read.csv("/Users/nicol/OneDrive/Desktop/PSY6422_files/PSY6
 GlobalWarming_Data <- read_excel("/Users/nicol/Downloads/global-warming-annual-temperature-anomaly.z
 
 
+
 #load necessary packages 
 library(tidyverse)
-library(ggalluvial)
-library(ggridges)
 library(AER)
 library(plotly)
 library(naniar)
+library(ggplot2)
+
+#Install and load animation package
+install.packages("gganimate")
+library(gganimate)
 
 #view data to see headings 
 summary(GlobalWarming_Data)
@@ -52,7 +56,7 @@ ggplot(data = GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly))
   ggplot(GlobalWarming_Data, aes(x = Year, y = Global.temperature.anomaly, color = as.factor(Entity))) +
   geom_point(size = 2) + geom_smooth(method = "lm", se = FALSE, color = "black", linetype = "dashed") +
   labs(title = "Year vs. Global Temperature Anomaly by Region",
-       color = "Entity")
+       color = "Entity") 
        
 
 #initial visualisation for longitudinal data - create a spaghetti plot to see overall trends
@@ -100,3 +104,38 @@ p_scatter
 
 ggplotly(p_scatter)
   
+  
+  
+#Ridges visualisation - I think there is too much data (i.e years) for this to work 
+ggplot(GlobalWarming_Data, aes(x = Global.temperature.anomaly,
+y = as.factor(Year), fill = after_stat(x))) +
+geom_density_ridges_gradient(
+scale = 2, rel_min_height = 0.01
+) + scale_fill_viridis_c(option = "C") +
+labs(title = "Mean Temperature Differences by Year",
+x = "Mean Temperature Difference (°C)", 
+y = "Year",
+fill = "Temperature Increase"
+) +
+theme_minimal()
+
+
+animated_GlobalWarming <- GlobalWarming_Data %>%
+  ggplot(aes(x = Year, y = Global.temperature.anomaly, colour = Entity)) +
+  geom_point(size = 5) +
+  labs(
+    title = "Mean Temperature Differences by Year",
+    subtitle = "Year: {frame_time}",
+    y = "Mean Temperature Difference (°C)"
+  ) +
+  transition_time(Year) +
+  shadow_mark() +
+  theme_minimal(base_size = 14)
+renderer = gifski_renderer(file = animated_GlobalWarming.gif)
+animated_GlobalWarming
+
+
+install.packages("gifski")
+install.packages("png")
+library(gifski)
+library(png) 
