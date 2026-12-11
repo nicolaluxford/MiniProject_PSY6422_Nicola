@@ -79,7 +79,7 @@ View(GlobalWarming_Data)
 glimpse(GlobalWarming_Data)
 ```
 
-## Initial Visualisations  
+## Initial Visualisations
 
 ### Spaghetti plot
 
